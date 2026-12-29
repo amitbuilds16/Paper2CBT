@@ -43,13 +43,14 @@ type Props = {
   onNotebook: () => void;
   onHome: () => void;
   hasAnswerKey: boolean;
+  isDemo?: boolean;
   onChangeQuestions?: (questions: Question[]) => void;
   onReattempt?: (targetQuestions: Question[]) => void;
 };
 
 type Filter = 'all' | 'wrong' | 'skipped';
 
-export const ResultScreen = ({ questions, summaries, onNotebook, onHome, hasAnswerKey, onChangeQuestions, onReattempt }: Props) => {
+export const ResultScreen = ({ questions, summaries, onNotebook, onHome, hasAnswerKey, isDemo = false, onChangeQuestions, onReattempt }: Props) => {
   const { colors, commonStyles } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const { width } = useWindowDimensions();
@@ -112,7 +113,7 @@ export const ResultScreen = ({ questions, summaries, onNotebook, onHome, hasAnsw
       />
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.container}>
-          <MockDataBadge visible={hasMockQuestions(questions)} />
+          <MockDataBadge variant={isDemo ? 'demo' : 'warning'} visible={hasMockQuestions(questions)} />
 
           {/* Primary Score Board */}
           <View style={styles.scoreHeader}>

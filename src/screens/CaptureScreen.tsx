@@ -12,11 +12,12 @@ import { LocalAsset, ProcessingSource } from '../models';
 import { prepareImage } from '../services/image';
 import { ThemeColors, tokens } from '../theme';
 import { useTheme } from '../themeContext';
-import { clearParserCache, getProviderStatus, type ProviderStatus } from '../services/api';
+import { clearParserCache, getBackendUrl, getProviderStatus, type ProviderStatus } from '../services/api';
 
 type Props = {
   source: ProcessingSource;
   onBack: () => void;
+  onDemo?: () => void;
   onSubmit: (pages: LocalAsset[], answerKey?: LocalAsset, answerKeyText?: string, pdf?: LocalAsset, testName?: string) => void;
 };
 
@@ -41,9 +42,10 @@ const toAsset = (uri: string, name?: string, mimeType?: string, width?: number, 
   height,
 });
 
-export const CaptureScreen = ({ source, onBack, onSubmit }: Props) => {
+export const CaptureScreen = ({ source, onBack, onDemo, onSubmit }: Props) => {
   const { colors, commonStyles } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
+  const hasBackend = Boolean(getBackendUrl());
   const cameraRef = useRef<CameraView>(null);
   const [permission, requestPermission] = useCameraPermissions();
   const [pages, setPages] = useState<LocalAsset[]>([]);
@@ -186,6 +188,17 @@ export const CaptureScreen = ({ source, onBack, onSubmit }: Props) => {
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.container}>
           <MockDataBadge visible={providerStatus?.mockParser === true} />
+          {!hasBackend ? (
+            <View accessibilityRole="alert" style={styles.demoModeNotice}>
+              <Text style={styles.demoModeTitle}>Live demo mode (no backend connected)</Text>
+              <Text style={styles.demoModeText}>
+                Paper scanning & PDF OCR run on the self-hosted backend. Try any of our 3 pre-loaded demo exams right now, or run the backend locally with your own API key.
+              </Text>
+              {onDemo ? (
+                <PrimaryButton label="Browse 3 demo exams" onPress={onDemo} variant="secondary" style={styles.demoModeButton} />
+              ) : null}
+            </View>
+          ) : null}
           {source === 'scan' && permission?.granted ? (
             <View style={styles.cameraWrap}>
               <CameraView ref={cameraRef} facing="back" onCameraReady={() => setCameraReady(true)} style={styles.camera} />
@@ -284,4 +297,8 @@ const makeStyles = (colors: ThemeColors) => StyleSheet.create({
   testNameInput: { backgroundColor: colors.inputBg, borderColor: colors.border, borderRadius: 9, borderWidth: 1, color: colors.ink, fontFamily: tokens.font.body, padding: 10 },
   pdfCard: { alignItems: 'center', backgroundColor: colors.blueSoft, borderColor: colors.borderStrong, borderRadius: tokens.radius.md, borderWidth: 1, flexDirection: 'row', marginTop: 11, padding: 12 },
   pdfIcon: { backgroundColor: colors.primarySoft, borderRadius: 8, color: colors.primaryText, fontFamily: tokens.font.monoBold, fontSize: 10, paddingHorizontal: 8, paddingVertical: 7 },
+  demoModeNotice: { backgroundColor: colors.beigeSoft, borderColor: colors.borderStrong, borderRadius: tokens.radius.lg, borderWidth: 1, marginBottom: 16, padding: 16 },
+  demoModeTitle: { color: colors.beige, fontFamily: tokens.font.bodyBold, fontSize: 14 },
+  demoModeText: { color: colors.ink, fontFamily: tokens.font.body, fontSize: 13, lineHeight: 20, marginTop: 6 },
+  demoModeButton: { marginTop: 12 },
 });

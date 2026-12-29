@@ -20,9 +20,10 @@ type Props = {
   onStartTest: (scored?: boolean, durationMinutes?: number) => void;
   onBack: () => void;
   hasAnswerKey: boolean;
+  isDemo?: boolean;
 };
 
-export const ReviewScreen = ({ questions, answerKey, onAnswerKeyChange, onChange, onStartTest, onBack, hasAnswerKey }: Props) => {
+export const ReviewScreen = ({ questions, answerKey, onAnswerKeyChange, onChange, onStartTest, onBack, hasAnswerKey, isDemo = false }: Props) => {
   const { colors, commonStyles } = useTheme();
   const styles = useMemo(() => makeStyles(colors), [colors]);
   const { width } = useWindowDimensions();
@@ -81,7 +82,7 @@ export const ReviewScreen = ({ questions, answerKey, onAnswerKeyChange, onChange
       <View style={styles.progress}><View style={styles.progressInner}><ProgressBar progress={66} /><Text style={styles.progressText}>Review the structure before you practice</Text></View></View>
       <ScrollView contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
         <View style={styles.container}>
-          <MockDataBadge visible={hasMockQuestions(questions)} />
+          <MockDataBadge variant={isDemo ? 'demo' : 'warning'} visible={hasMockQuestions(questions)} />
           <View style={styles.summary}><View style={styles.summaryIcon}><Icon icon={CheckCircle2} color={colors.green} size={19} /></View><View style={styles.summaryCopy}><Text style={styles.summaryTitle}>{questions.length} questions parsed</Text><Text style={styles.summarySubtitle}>{reviewedCount} high confidence · {questions.length - reviewedCount} to check</Text></View><Text style={styles.summaryMode}>{hasAnswerKey ? 'SCORED' : 'PRACTICE'}</Text></View>
           <Text style={styles.helper}>{hasAnswerKey ? 'The imported answer key is shown with a green check. Edit anything that does not match the source.' : 'No answer key was supplied. This test will run in practice mode without scoring.'}</Text>
           {answerKey ? <View style={styles.keyCard}><View style={styles.keyHeader}><View style={styles.keyHeaderCopy}><Text style={styles.columnLabel}>ANSWER KEY REVIEW</Text><Text style={styles.keyTitle}>{answerKey.keyCount}/{questions.length} key entries</Text></View><Text style={styles.keySource}>{answerKey.source || 'uploaded'}</Text></View><Text style={styles.keyHint}>Resolve missing, conflicting, or type-mismatched answers before starting a scored test.</Text>{questions.map((question) => { const entry = answerKey.answers.find((item) => item.q === question.number); const status = keyStatus(question, entry?.status, entry?.value); return <View key={`key-${question.id}`} style={[styles.keyRow, isNarrow && styles.keyRowWrap]}><Text style={styles.keyNumber}>Q{question.number}</Text><Text style={styles.keyType}>{question.type === 'integer' ? 'integer' : question.type === 'multiple' || question.type === 'multiple_choice' ? 'multiple' : 'single'}</Text><TextInput accessibilityLabel={`Answer key for question ${question.number}`} onChangeText={(value) => updateKey(question, value)} placeholder="Missing" placeholderTextColor={colors.subtle} style={[styles.keyInput, isNarrow && styles.keyInputNarrow, status === 'missing' && styles.missingInput, status === 'conflict' && styles.conflictInput]} value={entry?.value || ''} /><TextInput accessibilityLabel={`Confidence percentage for question ${question.number}`} keyboardType="numeric" onChangeText={(value) => updateConfidence(question, value)} style={styles.confidenceInput} value={entry ? String(Math.round(entry.confidence * 100)) : '0'} /><Text style={[styles.keyStatus, status === 'ok' ? styles.okStatus : status === 'conflict' ? styles.conflictStatus : styles.missingStatus]}>{status.replace('_', ' ')}</Text></View>; })}</View> : null}

@@ -289,12 +289,12 @@ export const HomeScreen = ({ onStart, onDemo, onLibrary, onOpenTest, hasResume, 
                     <Icon icon={Play} size={18} color={colors.green} />
                   </View>
                 </View>
-                <Text style={styles.companionTitle}>Try Benchmark Demo</Text>
+                <Text style={styles.companionTitle}>Try 3 Demo Exams</Text>
                 <Text style={styles.companionText}>
-                  Explore a pre-loaded 11-question Chemistry & Physics examination paper without scanning.
+                  Pick from JEE Main, NEET UG, or Advanced problem sets with full step-by-step solutions — no setup required.
                 </Text>
                 <View style={styles.companionFooter}>
-                  <Text style={[styles.companionActionText, { color: colors.green }]}>Launch demo exam</Text>
+                  <Text style={[styles.companionActionText, { color: colors.green }]}>Browse demo exams</Text>
                   <Icon icon={ArrowUpRight} size={15} color={colors.green} />
                 </View>
               </Pressable>

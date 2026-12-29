@@ -1,7 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Platform, StatusBar } from 'react-native';
 import { FONT_FAMILIES, useAppFonts } from './src/fonts';
-import { sampleQuestions, getSectionSummaries } from './src/data/sampleTest';
+import { DEMO_TESTS, DemoTest, getSectionSummaries } from './src/data/sampleTest';
+import { DemoPickerModal } from './src/components/DemoPickerModal';
 import { CaptureScreen } from './src/screens/CaptureScreen';
 import { HomeScreen } from './src/screens/HomeScreen';
 import { LibraryScreen } from './src/screens/LibraryScreen';
@@ -15,7 +16,16 @@ import { clearDraft, loadDraft, loadSavedTests, saveDraft, saveTest } from './sr
 import { hasMockQuestions } from './src/services/mockData';
 import { ThemeProvider, useTheme } from './src/themeContext';
 
-const cloneQuestions = (): Question[] => sampleQuestions.map((question) => ({ ...question, mockData: true, options: [...question.options] }));
+const cloneDemoQuestions = (demo: DemoTest): Question[] =>
+  demo.questions.map((question) => ({
+    ...question,
+    mockData: true,
+    options: [...question.options],
+    selectedOption: null,
+    selectedOptions: question.selectedOptions ? [] : undefined,
+    selectedAnswer: null,
+    status: 'unanswered' as const,
+  }));
 const newId = () => `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 
 function AppContent() {
@@ -36,6 +46,8 @@ function AppContent() {
   const [savedTests, setSavedTests] = useState<SavedTest[]>([]);
   const [hasResume, setHasResume] = useState(false);
   const [examDuration, setExamDuration] = useState(20);
+  const [demoPickerOpen, setDemoPickerOpen] = useState(false);
+  const [isDemoSession, setIsDemoSession] = useState(false);
 
   useEffect(() => {
     void Promise.all([loadSavedTests(), loadDraft()]).then(([tests, draft]) => {
@@ -87,6 +99,7 @@ function AppContent() {
   const completeProcessing = useCallback((result: { questions: Question[]; title: string; hasAnswerKey: boolean; answerKey?: AnswerKeyData }) => {
     const id = newId();
     const resultTitle = testName.trim() || result.title;
+    setIsDemoSession(false);
     setQuestions(result.questions);
     setTestId(id);
     setTitle(resultTitle);
@@ -97,22 +110,35 @@ function AppContent() {
     void saveTest({ id, title: resultTitle, source: processingSource, mode: result.hasAnswerKey ? 'graded' : 'practice', hasAnswerKey: result.hasAnswerKey, answerKey: result.answerKey, questions: result.questions, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() }).then(() => loadSavedTests()).then(setSavedTests);
   }, [processingSource, testName]);
 
-  const tryDemo = () => {
-    if (hasResume && questions.length) {
-      setScreen('test');
-      return;
-    }
-    const demo = cloneQuestions();
-    setQuestions(demo);
+  const openDemoPicker = () => {
+    setDemoPickerOpen(true);
+  };
+
+  const launchDemo = (demo: DemoTest) => {
+    const cloned = cloneDemoQuestions(demo);
+    setDemoPickerOpen(false);
+    setIsDemoSession(true);
+    setQuestions(cloned);
     setTestId('demo');
-    setTitle('Paper2CBT demo test');
+    setTitle(demo.title);
     setHasAnswerKey(true);
     setAnswerKeyData(undefined);
+    setExamDuration(demo.durationMinutes);
     setProcessingSource('scan');
     setScreen('review');
   };
 
+  const resumeOrPickDemo = () => {
+    if (hasResume && questions.length) {
+      setIsDemoSession(false);
+      setScreen('test');
+      return;
+    }
+    openDemoPicker();
+  };
+
   const openSavedTest = (test: SavedTest) => {
+    setIsDemoSession(test.source === 'demo' || test.id === 'demo');
     setQuestions(test.questions);
     setTestId(test.id);
     setTitle(test.title);
@@ -265,14 +291,20 @@ function AppContent() {
   return (
     <>
       <StatusBar barStyle={isDark ? 'light-content' : 'dark-content'} />
-      {screen === 'home' ? <HomeScreen hasResume={hasResume} onDemo={tryDemo} onLibrary={() => setScreen('library')} onOpenTest={openSavedTest} onStart={beginCapture} tests={savedTests} /> : null}
-      {screen === 'capture' ? <CaptureScreen onBack={() => setScreen('home')} onSubmit={startProcessing} source={processingSource} /> : null}
+      {screen === 'home' ? <HomeScreen hasResume={hasResume} onDemo={resumeOrPickDemo} onLibrary={() => setScreen('library')} onOpenTest={openSavedTest} onStart={beginCapture} tests={savedTests} /> : null}
+      {screen === 'capture' ? <CaptureScreen onBack={() => setScreen('home')} onDemo={openDemoPicker} onSubmit={startProcessing} source={processingSource} /> : null}
       {screen === 'processing' ? <ProcessingScreen answerKey={answerKey} answerKeyText={answerKeyText} onBack={() => setScreen('capture')} onComplete={completeProcessing} onRetake={() => setScreen('capture')} pages={pages} pdf={pdf} source={processingSource} /> : null}
-      {screen === 'review' ? <ReviewScreen answerKey={answerKeyData} hasAnswerKey={hasAnswerKey} onAnswerKeyChange={updateAnswerKey} onBack={() => setScreen('home')} onChange={updateQuestions} onStartTest={(scored = true, durationMinutes = 20) => { setHasAnswerKey(scored); setExamDuration(durationMinutes); setScreen('test'); }} questions={questions} /> : null}
+      {screen === 'review' ? <ReviewScreen answerKey={answerKeyData} hasAnswerKey={hasAnswerKey} isDemo={isDemoSession} onAnswerKeyChange={updateAnswerKey} onBack={() => setScreen('home')} onChange={updateQuestions} onStartTest={(scored = true, durationMinutes = 20) => { setHasAnswerKey(scored); setExamDuration(durationMinutes); setScreen('test'); }} questions={questions} /> : null}
       {screen === 'test' ? <TestScreen durationMinutes={examDuration} hasAnswerKey={hasAnswerKey} onBack={() => setScreen('review')} onChange={updateQuestions} onFinish={finishTest} questions={questions} /> : null}
-      {screen === 'result' ? <ResultScreen hasAnswerKey={hasAnswerKey} onChangeQuestions={updateQuestions} onHome={resetToHome} onNotebook={() => setScreen('notebook')} onReattempt={reattemptMistakes} questions={questions} summaries={summaries} /> : null}
+      {screen === 'result' ? <ResultScreen hasAnswerKey={hasAnswerKey} isDemo={isDemoSession} onChangeQuestions={updateQuestions} onHome={resetToHome} onNotebook={() => setScreen('notebook')} onReattempt={reattemptMistakes} questions={questions} summaries={summaries} /> : null}
       {screen === 'notebook' ? <NotebookScreen hasAnswerKey={hasAnswerKey} onBack={() => setScreen('result')} onChangeQuestions={updateQuestions} onReattempt={reattemptMistakes} questions={questions} /> : null}
-      {screen === 'library' ? <LibraryScreen onBack={() => setScreen('home')} onDemo={tryDemo} onOpen={openSavedTest} tests={savedTests} /> : null}
+      {screen === 'library' ? <LibraryScreen onBack={() => setScreen('home')} onDemo={openDemoPicker} onOpen={openSavedTest} tests={savedTests} /> : null}
+      <DemoPickerModal
+        onClose={() => setDemoPickerOpen(false)}
+        onSelect={launchDemo}
+        tests={DEMO_TESTS}
+        visible={demoPickerOpen}
+      />
     </>
   );
 }
