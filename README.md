@@ -88,3 +88,9 @@ Press **`w`** for Web, or scan the QR code in **Expo Go** on your phone.
 
 - Keep API keys strictly inside `backend/.env` (already gitignored). Never place private keys inside root `.env` or any `EXPO_PUBLIC_` variable.
 - Released under the [MIT License](LICENSE).
+
+---
+
+## Contributors
+
+- **Amit Kumar** ([@amitbuilds16](https://github.com/amitbuilds16)) — Creator & Maintainer
