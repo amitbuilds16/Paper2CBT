@@ -6,6 +6,9 @@
 
 Built for students preparing for competitive exams like **JEE**, **NEET**, and **GATE** — scan or upload a paper, review the parsed questions with clean math formatting, practice under a real timer, and learn from every mistake.
 
+**[Try Live Demo →](https://paper2cbt.vercel.app/)** &nbsp;·&nbsp; No signup or API key needed (3 pre-loaded demo exams included)
+
+[![Live Demo](https://img.shields.io/badge/Live_Demo-paper2cbt.vercel.app-C43D52?style=flat-square&logo=vercel&logoColor=white)](https://paper2cbt.vercel.app/)
 ![Expo](https://img.shields.io/badge/Expo-SDK_58-000020?style=flat-square&logo=expo&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?style=flat-square&logo=typescript&logoColor=white)
 ![Platforms](https://img.shields.io/badge/Platforms-Web_%7C_Android_%7C_iOS-A3283B?style=flat-square)
