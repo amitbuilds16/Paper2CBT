@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "Paper2CBT",
+    "slug": "paper2cbt",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "scheme": "paper2cbt",
+    "platforms": ["ios", "android", "web"],
+    "plugins": [
+      ["expo-camera", { "cameraPermission": "Allow Paper2CBT to capture question-paper pages." }],
+      ["expo-image-picker", { "photosPermission": "Allow Paper2CBT to choose question-paper images." }]
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.paper2cbt.app"
+    },
+    "android": {
+      "package": "com.paper2cbt.app"
+    },
+    "web": {
+      "bundler": "metro"
+    }
+  }
+}
