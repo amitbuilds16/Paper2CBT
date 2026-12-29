@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Paper2CBT — Turn printed papers into authentic CBT tests">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1A090D" />
+      <stop offset="55%" stop-color="#220B11" />
+      <stop offset="100%" stop-color="#15060A" />
+    </linearGradient>
+    <radialGradient id="glow1" cx="76%" cy="28%" r="48%">
+      <stop offset="0%" stop-color="#931E30" stop-opacity="0.58" />
+      <stop offset="55%" stop-color="#6B1322" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#1A090D" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glow2" cx="18%" cy="88%" r="42%">
+      <stop offset="0%" stop-color="#E5C39E" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#1A090D" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#C43D52" />
+      <stop offset="55%" stop-color="#931E30" />
+      <stop offset="100%" stop-color="#6B1322" />
+    </linearGradient>
+    <linearGradient id="ctaGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#C43D52" />
+      <stop offset="100%" stop-color="#8A1C2E" />
+    </linearGradient>
+    <linearGradient id="borderGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E5C39E" stop-opacity="0.38" />
+      <stop offset="50%" stop-color="#C43D52" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#E5C39E" stop-opacity="0.3" />
+    </linearGradient>
+    <pattern id="dots" x="0" y="0" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#E5C39E" fill-opacity="0.09" />
+    </pattern>
+  </defs>
+
+  <!-- Outer Card -->
+  <rect x="2" y="2" width="1196" height="316" rx="22" fill="url(#bg)" stroke="url(#borderGrad)" stroke-width="2" />
+  <rect x="2" y="2" width="1196" height="316" rx="22" fill="url(#dots)" />
+  <rect x="2" y="2" width="1196" height="316" rx="22" fill="url(#glow1)" />
+  <rect x="2" y="2" width="1196" height="316" rx="22" fill="url(#glow2)" />
+
+  <!-- Subtle Right Decorative CBT Window Mock -->
+  <g transform="translate(815, 58)">
+    <rect x="0" y="0" width="320" height="204" rx="16" fill="#FFFFFF" fill-opacity="0.04" stroke="#E5C39E" stroke-opacity="0.22" stroke-width="1.2" />
+    <rect x="18" y="18" width="90" height="8" rx="4" fill="#E5C39E" fill-opacity="0.55" />
+    <rect x="254" y="16" width="48" height="12" rx="6" fill="#2EB875" fill-opacity="0.22" stroke="#2EB875" stroke-opacity="0.5" stroke-width="1" />
+    <text x="278" y="25" text-anchor="middle" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.5" font-weight="700">19:42</text>
+
+    <!-- Option bars -->
+    <rect x="18" y="44" width="200" height="28" rx="8" fill="#FFFFFF" fill-opacity="0.03" stroke="#E5C39E" stroke-opacity="0.16" />
+    <circle cx="34" cy="58" r="7" fill="#FFFFFF" fill-opacity="0.08" />
+    <rect x="49" y="54" width="112" height="7" rx="3.5" fill="#FFFFFF" fill-opacity="0.25" />
+
+    <rect x="18" y="80" width="200" height="28" rx="8" fill="#10B981" fill-opacity="0.16" stroke="#10B981" stroke-opacity="0.8" />
+    <circle cx="34" cy="94" r="7" fill="#047857" />
+    <rect x="49" y="90" width="126" height="7" rx="3.5" fill="#FFFFFF" fill-opacity="0.82" />
+
+    <rect x="18" y="116" width="200" height="28" rx="8" fill="#EF4444" fill-opacity="0.14" stroke="#EF4444" stroke-opacity="0.7" />
+    <circle cx="34" cy="130" r="7" fill="#B91C1C" />
+    <rect x="49" y="126" width="96" height="7" rx="3.5" fill="#FFFFFF" fill-opacity="0.65" />
+
+    <rect x="18" y="152" width="200" height="28" rx="8" fill="#FFFFFF" fill-opacity="0.03" stroke="#E5C39E" stroke-opacity="0.16" />
+    <circle cx="34" cy="166" r="7" fill="#FFFFFF" fill-opacity="0.08" />
+    <rect x="49" y="162" width="104" height="7" rx="3.5" fill="#FFFFFF" fill-opacity="0.25" />
+
+    <!-- Mini Question Palette -->
+    <g transform="translate(234, 44)">
+      <rect x="0" y="0" width="19" height="19" rx="5" fill="#2EB875" fill-opacity="0.28" stroke="#2EB875" stroke-opacity="0.7" />
+      <rect x="24" y="0" width="19" height="19" rx="5" fill="#2EB875" fill-opacity="0.28" stroke="#2EB875" stroke-opacity="0.7" />
+      <rect x="48" y="0" width="19" height="19" rx="5" fill="#C43D52" fill-opacity="0.28" stroke="#C43D52" stroke-width="1.5" />
+      <rect x="0" y="25" width="19" height="19" rx="5" fill="#B0546D" fill-opacity="0.3" stroke="#E08AA2" stroke-opacity="0.7" />
+      <rect x="24" y="25" width="19" height="19" rx="5" fill="#FFFFFF" fill-opacity="0.06" stroke="#E5C39E" stroke-opacity="0.2" />
+      <rect x="48" y="25" width="19" height="19" rx="5" fill="#2EB875" fill-opacity="0.28" stroke="#2EB875" stroke-opacity="0.7" />
+      <rect x="0" y="50" width="19" height="19" rx="5" fill="#FFFFFF" fill-opacity="0.06" stroke="#E5C39E" stroke-opacity="0.2" />
+      <rect x="24" y="50" width="19" height="19" rx="5" fill="#2EB875" fill-opacity="0.28" stroke="#2EB875" stroke-opacity="0.7" />
+      <rect x="48" y="50" width="19" height="19" rx="5" fill="#FFFFFF" fill-opacity="0.06" stroke="#E5C39E" stroke-opacity="0.2" />
+      <rect x="0" y="84" width="67" height="52" rx="8" fill="#E5C39E" fill-opacity="0.08" stroke="#E5C39E" stroke-opacity="0.2" />
+      <text x="33.5" y="106" text-anchor="middle" fill="#E5C39E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700">17/36</text>
+      <text x="33.5" y="122" text-anchor="middle" fill="#A89A92" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.5">SCORE</text>
+    </g>
+  </g>
+
+  <!-- Left Content -->
+  <g transform="translate(64, 54)">
+    <!-- Logo Badge + Eyebrow -->
+    <rect x="0" y="0" width="52" height="52" rx="14" fill="url(#logoGrad)" stroke="#E5C39E" stroke-opacity="0.28" stroke-width="1" />
+    <g transform="translate(11, 11) scale(1.25)" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2.5" y="3.5" width="19" height="13.5" rx="2.4" />
+      <circle cx="12" cy="8.7" r="2.2" />
+      <path d="M8.3 14.3c.7-1.6 2-2.4 3.7-2.4s3 .8 3.7 2.4" />
+      <path d="M12 17v3.2" />
+      <path d="M8.5 20.5h7" />
+    </g>
+    <text x="68" y="23" fill="#E5C39E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" letter-spacing="2.4">OPEN SOURCE · EXPO + TYPESCRIPT</text>
+    <text x="68" y="45" fill="#A89A92" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="500">By Amit Kumar (@amitbuilds16)</text>
+
+    <!-- Main Title -->
+    <text x="0" y="114" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="54" font-weight="800" letter-spacing="-1.6">Paper2<tspan fill="#E5C39E">CBT</tspan></text>
+
+    <!-- Tagline -->
+    <text x="0" y="152" fill="#E5DDD6" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="19" font-weight="500">
+      Turn printed exam papers, phone photos, and PDFs into authentic CBT tests.
+    </text>
+
+    <!-- Feature Pills / CTA -->
+    <g transform="translate(0, 178)">
+      <rect x="0" y="0" width="234" height="40" rx="20" fill="url(#ctaGrad)" stroke="#E5C39E" stroke-opacity="0.35" stroke-width="1" />
+      <text x="117" y="25" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13.5" font-weight="700">Try Live Demo · 3 Exams →</text>
+
+      <rect x="248" y="0" width="132" height="40" rx="20" fill="#FFFFFF" fill-opacity="0.06" stroke="#E5C39E" stroke-opacity="0.22" />
+      <text x="314" y="25" text-anchor="middle" fill="#E5C39E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="600">KaTeX Math</text>
+
+      <rect x="392" y="0" width="144" height="40" rx="20" fill="#FFFFFF" fill-opacity="0.06" stroke="#E5C39E" stroke-opacity="0.22" />
+      <text x="464" y="25" text-anchor="middle" fill="#E5C39E" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12.5" font-weight="600">Light &amp; Dark Mode</text>
+    </g>
+  </g>
+</svg>
