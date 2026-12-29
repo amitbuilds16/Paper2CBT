@@ -1,5 +1,11 @@
 <div align="center">
 
+# Paper2CBT
+
+**Turn printed exam papers, phone photos, and PDFs into real timed computer-based tests.**
+
+Built for students preparing for competitive exams like **JEE**, **NEET**, and **GATE** — scan or upload a paper, review the parsed questions with clean math formatting, practice under a real timer, and learn from every mistake.
+
 <a href="https://paper2cbt.vercel.app/">
   <img src="docs/banner.svg" alt="Paper2CBT — Turn printed exam papers, phone photos, and PDFs into authentic CBT tests" width="100%" />
 </a>
